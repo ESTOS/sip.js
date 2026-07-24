@@ -1427,10 +1427,12 @@ exports.create = function(options, callback) {
         (function(callback) {
           if(hop.host === hostname && hop.port === port) {
             var flow = decodeFlowToken(hop.user);
-            callback(flow ? [flow] : []);
+            if(flow) {
+              callback([flow]);
+              return;
+            }
           }
-          else
-            resolve(hop, callback);
+          resolve(hop, callback);
         })(function(addresses) {
           if(m.method === 'ACK') {
             if(!Array.isArray(m.headers.via))
